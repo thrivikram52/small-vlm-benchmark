@@ -1,0 +1,54 @@
+# Model configurations for VLM evaluation
+# Phase 1: 2 models (current)
+# Phase 2: Add InternVL2-2B, InternVL2-4B, SmolVLM-2B
+
+defaults:
+  device: mps
+  dtype: float16
+  batch_size: 1
+  seed: 42
+  env:
+    PYTORCH_ENABLE_MPS_FALLBACK: "1"
+    PYTORCH_MPS_HIGH_WATERMARK_RATIO: "0.0"
+
+models:
+  qwen2_vl_2b:
+    name: "Qwen2-VL-2B"
+    hf_id: "Qwen/Qwen2-VL-2B-Instruct"
+    params: "2B"
+    lmms_eval_model: "qwen2_vl"
+    estimated_memory_gb: 4.0
+    phase: 1
+
+  phi35_vision:
+    name: "Phi-3.5-Vision"
+    hf_id: "microsoft/Phi-3.5-vision-instruct"
+    params: "3.8B"
+    lmms_eval_model: "phi3v"
+    estimated_memory_gb: 7.6
+    phase: 1
+
+  # Phase 2 models (uncomment when ready)
+  # internvl2_2b:
+  #   name: "InternVL2-2B"
+  #   hf_id: "OpenGVLab/InternVL2-2B"
+  #   params: "2B"
+  #   lmms_eval_model: "internvl2"
+  #   estimated_memory_gb: 4.0
+  #   phase: 2
+  #
+  # internvl2_4b:
+  #   name: "InternVL2-4B"
+  #   hf_id: "OpenGVLab/InternVL2-4B"
+  #   params: "4B"
+  #   lmms_eval_model: "internvl2"
+  #   estimated_memory_gb: 8.0
+  #   phase: 2
+  #
+  # smolvlm_2b:
+  #   name: "SmolVLM-2B"
+  #   hf_id: "HuggingFaceTB/SmolVLM-2B-Instruct"
+  #   params: "2B"
+  #   lmms_eval_model: "smolvlm"
+  #   estimated_memory_gb: 4.0
+  #   phase: 2

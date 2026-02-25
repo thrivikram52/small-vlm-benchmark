@@ -1,0 +1,125 @@
+\section{Error Analysis}
+\label{sec:error_analysis}
+
+The core contribution of this work is a systematic analysis of \emph{where} small VLMs fail, beyond aggregate accuracy numbers.
+
+\subsection{Error Taxonomy}
+
+We categorize errors along two axes: \textbf{question type} (what cognitive skill is required) and \textbf{answer type} (the format of the expected answer).
+
+\paragraph{ChartQA Error Breakdown.}
+We classify ChartQA questions into four types: \emph{extractive} (reading a specific value), \emph{comparative} (comparing values), \emph{arithmetic} (computing sums, averages, differences), and \emph{identification} (naming chart elements).
+
+\begin{table}[h]
+\centering
+\caption{ChartQA accuracy (\%) by question type. Arithmetic and comparative questions are hardest for both models.}
+\label{tab:chartqa_breakdown}
+\begin{tabular}{lcc}
+\toprule
+Question Type & Qwen2-VL-2B & Phi-3.5-Vision \\
+\midrule
+Extractive     & 57.1 & 48.6 \\
+Comparative    & 36.4 & 45.5 \\
+Arithmetic     & 32.7 & 50.0 \\
+Identification & 73.7 & \textbf{89.5} \\
+Other          & 62.5 & 76.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:chartqa_breakdown} reveals notable differences between the models.
+Phi-3.5-Vision's larger language backbone provides a clear advantage on arithmetic questions (50.0\% vs.\ 32.7\%) and identification (89.5\% vs.\ 73.7\%), while Qwen2-VL-2B performs better on extractive questions (57.1\% vs.\ 48.6\%).
+This suggests Phi can better \emph{reason} about chart content, while Qwen is better at \emph{reading} specific values.
+
+\paragraph{DocVQA Error Breakdown.}
+Questions are classified by expected answer type: \emph{date}, \emph{numeric}, \emph{named entity}, and \emph{yes/no}.
+
+\begin{table}[h]
+\centering
+\caption{DocVQA accuracy (\%) by answer type. Qwen2-VL-2B dominates across all categories.}
+\label{tab:docvqa_breakdown}
+\begin{tabular}{lcc}
+\toprule
+Answer Type & Qwen2-VL-2B & Phi-3.5-Vision \\
+\midrule
+Date         & \textbf{100.0} & 77.3 \\
+Numeric      & \textbf{96.4}  & 67.9 \\
+Named Entity & 86.4  & 68.2 \\
+Yes/No       & 90.6  & 65.9 \\
+Other        & 90.5  & 76.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Qwen2-VL-2B achieves near-perfect accuracy on date (100\%) and numeric (96.4\%) questions---categories where precise text extraction from document layouts is critical.
+Phi-3.5-Vision lags by 22--29 percentage points across all categories, with its weakest performance on yes/no questions (65.9\%), which often require understanding document structure and layout to determine the answer.
+
+\paragraph{TextVQA Error Breakdown.}
+Categories include: \emph{text reading}, \emph{counting}, \emph{brand recognition}, and \emph{attribute extraction}.
+
+\begin{table}[h]
+\centering
+\caption{TextVQA accuracy (\%) by question type.}
+\label{tab:textvqa_breakdown}
+\begin{tabular}{lcc}
+\toprule
+Question Type & Qwen2-VL-2B & Phi-3.5-Vision \\
+\midrule
+Text Reading      & \textbf{93.8} & 81.2 \\
+Counting          & 90.9 & 77.3 \\
+Brand Recognition & \textbf{91.7} & 41.7 \\
+Attribute         & 50.0 & 66.7 \\
+Other             & 84.7 & 66.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The most dramatic gap appears in brand recognition, where Qwen2-VL-2B achieves 91.7\% compared to Phi-3.5-Vision's 41.7\%---a 50 percentage point difference.
+This suggests fundamental differences in OCR capabilities between the two architectures.
+Attribute extraction is the only TextVQA category where Phi outperforms Qwen (66.7\% vs.\ 50.0\%), though both perform relatively poorly, likely because these questions require integrating visual attributes with text understanding.
+
+\subsection{Error Overlap Analysis}
+
+Do both models fail on the same samples, or do they exhibit complementary error patterns?
+We compute the Jaccard similarity between error sets for each benchmark:
+
+\begin{table}[h]
+\centering
+\caption{Error overlap between models (Jaccard similarity). Lower values indicate more complementary error patterns.}
+\label{tab:error_overlap}
+\begin{tabular}{lccc}
+\toprule
+ & ChartQA & DocVQA & TextVQA \\
+\midrule
+Errors (Qwen2-VL-2B)   & 96  & 17  & 29  \\
+Errors (Phi-3.5-Vision) & 75  & 62  & 65  \\
+Overlap                 & 61  & 13  & 21  \\
+Jaccard Similarity      & 0.555 & 0.197 & 0.288 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ChartQA shows the highest error overlap (Jaccard = 0.555), indicating that many chart questions are inherently difficult for small VLMs regardless of architecture.
+DocVQA shows the lowest overlap (0.197), meaning the models fail on largely \emph{different} samples---this strong complementarity suggests an ensemble could substantially improve document understanding performance.
+
+\subsection{Qualitative Analysis}
+
+We identify four recurring failure modes through manual inspection:
+
+\begin{enumerate}
+    \item \textbf{Arithmetic errors}: Models correctly identify chart values but fail to compute the requested operation (e.g., returning a single bar value when asked for the ``total'').
+    \item \textbf{Small text misreading}: In document images, small or low-contrast text leads to OCR-like errors (e.g., confusing ``8'' with ``3'', or ``N.W.'' with ``N. W.'').
+    \item \textbf{Spatial confusion}: Models sometimes read values from adjacent chart elements when bars or lines are closely packed.
+    \item \textbf{Hallucinated precision}: Models sometimes generate plausible but incorrect numerical answers with unwarranted precision (e.g., answering ``23.7\%'' when the chart shows ``24\%'').
+\end{enumerate}
+
+\subsection{Discussion}
+
+Our error analysis reveals a surprising finding: \emph{architecture matters more than scale} for sub-4B VLMs.
+Qwen2-VL-2B's native vision-language design gives it a decisive advantage on text-heavy tasks (DocVQA, TextVQA), while Phi-3.5-Vision's stronger language backbone helps only on reasoning-heavy chart questions.
+
+\paragraph{Practical Implications.}
+For practitioners deploying on consumer hardware: (1) Qwen2-VL-2B is the better choice for document and text extraction tasks despite being smaller; (2) neither model is reliable for arithmetic reasoning over charts; (3) the low error overlap suggests ensemble approaches could yield significant gains.
+
+\paragraph{Limitations.}
+Our study evaluates two models on 200 samples per benchmark using a single hardware configuration. Results may differ with quantization (int4/int8), different prompting strategies, or fine-tuning. We use relaxed VQA accuracy (containment matching), which may inflate absolute scores compared to strict exact match, though relative comparisons between models remain valid.

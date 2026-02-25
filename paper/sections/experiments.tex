@@ -1,0 +1,17 @@
+\section{Experimental Setup}
+
+\paragraph{Hardware \& Software.}
+All experiments run on an Apple M2 Max with 32GB unified memory, using PyTorch 2.10 with the MPS (Metal Performance Shaders) backend.
+Models are loaded in float16 precision with batch size 1 for MPS stability.
+We use a custom evaluation script with HuggingFace Transformers for direct model inference.
+
+\paragraph{Evaluation Protocol.}
+We evaluate on 200 randomly sampled test instances per benchmark.
+We use relaxed VQA accuracy: predictions are normalized (lowercased, punctuation stripped, articles removed) and matched using containment---if the normalized gold answer appears within the normalized prediction (or vice versa), it counts as correct.
+This relaxed matching accounts for VLMs that produce full-sentence answers containing the correct value.
+All models are prompted with ``Answer the question with a short phrase or single word'' to encourage concise outputs.
+Per-sample predictions are logged to enable the error analysis in Section~\ref{sec:error_analysis}.
+
+\paragraph{Reproducibility.}
+Our evaluation code, configuration files, and per-sample prediction logs are publicly available.\footnote{Repository URL to be added.}
+Total compute for Phase~1 (2 models $\times$ 3 benchmarks $\times$ 200 samples) was approximately 1.5 hours on consumer hardware, with DocVQA being the most compute-intensive due to large document image resolutions.

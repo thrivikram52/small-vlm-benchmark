@@ -1,0 +1,38 @@
+\section{Results}
+
+\begin{table}[t]
+\centering
+\caption{Main results: VQA accuracy (\%) on chart and document understanding benchmarks (200 samples per benchmark, relaxed matching). Best results per benchmark in \textbf{bold}.}
+\label{tab:main_results}
+\begin{tabular}{lccc|c}
+\toprule
+Model & ChartQA & DocVQA & TextVQA & Avg. \\
+\midrule
+Qwen2-VL-2B   & 52.0 & \textbf{91.5} & \textbf{85.5} & \textbf{76.3} \\
+Phi-3.5-Vision & \textbf{62.5} & 69.0 & 67.5 & 66.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main_results} presents the main results across all three benchmarks.
+The most striking finding is that model size does not uniformly predict performance: Qwen2-VL-2B (2B parameters) outperforms the nearly twice-as-large Phi-3.5-Vision (3.8B) by 10 percentage points on average, driven by large margins on DocVQA (+22.5\%) and TextVQA (+18.0\%).
+
+\paragraph{ChartQA.}
+ChartQA is the only benchmark where Phi-3.5-Vision leads, achieving 62.5\% compared to 52.0\% for Qwen2-VL-2B---a gap of 10.5 percentage points.
+Both models handle identification questions well (Phi: 89.5\%, Qwen: 73.7\%) but struggle with arithmetic reasoning (Phi: 50.0\%, Qwen: 32.7\%) and comparative questions (Phi: 45.5\%, Qwen: 36.4\%).
+This suggests Phi's larger language backbone provides an advantage on the multi-step reasoning that chart interpretation demands.
+
+\paragraph{DocVQA.}
+Qwen2-VL-2B achieves a remarkable 91.5\% on DocVQA, dramatically outperforming Phi-3.5-Vision's 69.0\%.
+Qwen achieves perfect accuracy on date-related questions (100\%) and near-perfect on numeric extraction (96.4\%), while Phi scores only 77.3\% and 67.9\% on the same categories.
+This large gap likely reflects Qwen2-VL's native vision-language architecture and its training data, which appears to include substantial document understanding examples.
+
+\paragraph{TextVQA.}
+TextVQA shows a similar pattern to DocVQA: Qwen2-VL-2B scores 85.5\% versus 67.5\% for Phi-3.5-Vision.
+Qwen excels at text reading (93.8\%) and brand recognition (91.7\%), while Phi achieves only 81.2\% and 41.7\% on these categories respectively.
+The 50-point gap on brand recognition is particularly notable and suggests fundamental differences in OCR capabilities.
+
+\paragraph{Scale vs.\ Architecture.}
+These results challenge the common assumption that larger models always perform better.
+Qwen2-VL-2B's architecture---designed from the ground up for vision-language tasks---outperforms Phi-3.5-Vision's approach of augmenting a larger language model with vision capabilities.
+The exception is chart reasoning, where Phi's stronger language backbone compensates for weaker visual grounding.

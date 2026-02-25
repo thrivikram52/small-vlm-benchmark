@@ -1,0 +1,30 @@
+\section{Models \& Benchmarks}
+
+\subsection{Models}
+
+We evaluate two sub-4B VLMs representing different architectural approaches:
+
+\begin{table}[h]
+\centering
+\caption{Evaluated models. All run on Apple M2 Max (32GB) in float16.}
+\label{tab:models}
+\begin{tabular}{lccl}
+\toprule
+Model & Params & Vision Encoder & Key Design Choice \\
+\midrule
+Qwen2-VL-2B & 2B & ViT (dynamic res.) & Na\"ive dynamic resolution \\
+Phi-3.5-Vision & 3.8B & CLIP ViT-L/14 & High-quality data curation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Qwen2-VL-2B}~\citep{wang2024qwen2vl} uses a dynamic resolution vision encoder that adapts to input image sizes, avoiding information loss from fixed-size resizing.
+\textbf{Phi-3.5-Vision}~\citep{abdin2024phi3} at 3.8B parameters emphasizes data quality over model scale, using carefully curated training data.
+
+\subsection{Benchmarks}
+
+\begin{itemize}
+    \item \textbf{ChartQA}~\citep{masry2022chartqa}: $\sim$2,500 test questions on bar, line, pie, and scatter charts. Includes both extractive and reasoning questions.
+    \item \textbf{DocVQA}~\citep{mathew2021docvqa}: $\sim$5,000 validation questions on diverse document types (forms, tables, invoices, reports).
+    \item \textbf{TextVQA}~\citep{singh2019textvqa}: $\sim$5,700 validation questions requiring reading text in natural scene images.
+\end{itemize}

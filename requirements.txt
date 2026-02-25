@@ -1,0 +1,37 @@
+# PyTorch (install via pytorch.org for MPS support, or use conda channel)
+# torch>=2.4.0 — install separately via:
+#   pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# On Apple Silicon, the default pip install includes MPS support.
+
+torch>=2.4.0
+torchvision>=0.19.0
+
+# Transformers with Qwen2-VL + Phi-3.5 support
+transformers>=4.44.0
+accelerate>=0.33.0
+
+# lmms-eval — install from GitHub for latest model support
+# pip install git+https://github.com/EvolvingLMMs-Lab/lmms-eval.git
+lmms-eval @ git+https://github.com/EvolvingLMMs-Lab/lmms-eval.git
+
+# Dataset loading and processing
+datasets>=2.20.0
+Pillow>=10.0.0
+
+# Analysis and visualization
+pandas>=2.1.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+numpy>=1.26.0
+
+# Model-specific dependencies
+einops>=0.7.0
+qwen-vl-utils>=0.0.2
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.29.0
+
+# Utilities
+tqdm>=4.66.0
+pyyaml>=6.0.0

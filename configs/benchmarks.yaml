@@ -1,0 +1,43 @@
+# Benchmark configurations for VLM evaluation
+
+benchmarks:
+  chartqa:
+    name: "ChartQA"
+    hf_id: "ahmed-masry/chartqa"
+    lmms_eval_task: "chartqa"
+    split: "test"
+    test_size: ~2500
+    dev_subset_size: 50
+    what_it_tests: "Chart understanding (bar, line, pie charts)"
+    metrics:
+      - relaxed_accuracy
+
+  docvqa:
+    name: "DocVQA"
+    hf_id: "nielsr/docvqa_1200_examples"  # Use subset; full set requires registration
+    hf_id_full: "lmms-lab/DocVQA"  # Full set (requires rrc.cvc.uab.es registration)
+    lmms_eval_task: "docvqa_val"
+    split: "test"
+    test_size: ~5000
+    dev_subset_size: 50
+    what_it_tests: "Document understanding (forms, tables, invoices)"
+    metrics:
+      - anls  # Average Normalized Levenshtein Similarity
+
+  textvqa:
+    name: "TextVQA"
+    hf_id: "facebook/textvqa"
+    lmms_eval_task: "textvqa_val"
+    split: "validation"
+    test_size: ~5734
+    dev_subset_size: 50
+    what_it_tests: "Reading text in natural images"
+    metrics:
+      - vqa_accuracy
+
+# Standard VQA accuracy normalization
+vqa_accuracy_normalization:
+  - lowercase
+  - strip_punctuation
+  - strip_articles  # a, an, the
+  - reduce_whitespace

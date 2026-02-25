@@ -1,0 +1,8 @@
+\begin{abstract}
+Vision-Language Models (VLMs) have shown impressive performance on multimodal reasoning tasks, but most evaluations focus on large models (7B+ parameters) or proprietary APIs.
+Practitioners deploying on consumer hardware---laptops, phones, edge devices---need to understand how well \emph{small} VLMs (2--4B parameters) handle structured visual understanding tasks such as chart interpretation and document comprehension.
+We present a systematic evaluation of two sub-4B VLMs---Qwen2-VL-2B (2B) and Phi-3.5-Vision (3.8B)---on three established benchmarks: ChartQA, DocVQA, and TextVQA.
+Our key finding is that \emph{architecture matters more than scale}: Qwen2-VL-2B outperforms the nearly twice-as-large Phi-3.5-Vision by 10 points on average (76.3\% vs.\ 66.3\%), with especially large gains on DocVQA (+22.5\%) and TextVQA (+18.0\%).
+Error analysis reveals that arithmetic chart questions remain challenging for both models (32.7--50.0\% accuracy), and that error patterns differ substantially between architectures (Jaccard overlap as low as 0.197 on DocVQA), suggesting complementary strengths suitable for ensemble approaches.
+We release our evaluation code and per-sample predictions to support further research on efficient VLMs for document understanding.
+\end{abstract}

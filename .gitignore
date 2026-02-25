@@ -1,0 +1,65 @@
+# Data (large files, downloaded from HF)
+data/raw/
+data/dev_subsets/
+
+# Raw evaluation results (large per-sample JSON files)
+results/raw/
+
+# Generated analysis outputs (reproducible from raw results)
+results/aggregated/
+results/error_analysis/
+
+# Generated figures (reproducible from scripts)
+figures/*.pdf
+figures/*.png
+
+# Generated paper PDF
+paper/*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment & secrets
+.env
+.env.*
+.venv/
+env/
+venv/
+*.token
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
+paper/sections/*.aux
+
+# Model caches
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Conda
+environment.yml

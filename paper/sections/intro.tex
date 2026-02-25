@@ -1,0 +1,18 @@
+\section{Introduction}
+
+The rapid development of Vision-Language Models (VLMs) has enabled significant progress in multimodal understanding tasks, from visual question answering to document analysis~\citep{liu2023llava, bai2023qwenvl}.
+However, the majority of benchmark evaluations focus on large-scale models with 7B or more parameters~\citep{zhang2024lmmsevalrealitycheckevaluation}, or proprietary systems such as GPT-4V and Gemini.
+
+For many practical deployment scenarios---mobile applications, on-device processing, consumer laptops---models must fit within tight memory and compute budgets.
+Sub-4B parameter VLMs represent an attractive sweet spot: small enough for consumer hardware, yet potentially capable enough for structured understanding tasks.
+
+In this work, we ask: \textbf{Can sub-4B Vision-Language Models reliably understand charts and documents? Where do they systematically fail?}
+
+We evaluate two representative models---Qwen2-VL-2B~\citep{wang2024qwen2vl} and Phi-3.5-Vision (3.8B)~\citep{abdin2024phi3}---on three benchmarks spanning chart understanding (ChartQA~\citep{masry2022chartqa}), document comprehension (DocVQA~\citep{mathew2021docvqa}), and scene text reading (TextVQA~\citep{singh2019textvqa}).
+
+Our contributions are:
+\begin{enumerate}
+    \item A systematic evaluation of sub-4B VLMs on chart and document benchmarks, run entirely on consumer hardware (Apple M2 Max).
+    \item A detailed error taxonomy revealing where small VLMs systematically fail, broken down by question type and answer format.
+    \item Analysis of error overlap between models, showing whether failures are shared or complementary.
+\end{enumerate}

@@ -1,0 +1,11 @@
+\section{Conclusion}
+
+We presented a systematic evaluation of sub-4B Vision-Language Models on chart and document understanding benchmarks.
+Our key finding is that architecture matters more than parameter count: Qwen2-VL-2B (2B) outperforms Phi-3.5-Vision (3.8B) by 10 points on average, with especially strong performance on document and text extraction tasks.
+Error analysis reveals that arithmetic chart reasoning remains the primary weakness for both models (32.7--50.0\% accuracy) and that the models exhibit highly complementary error patterns on DocVQA (Jaccard overlap = 0.197).
+
+These findings have practical implications for deploying small VLMs on consumer hardware: (1) Qwen2-VL-2B is the better choice for document and text extraction despite being smaller; (2) arithmetic and comparative chart questions should be handled with appropriate safeguards; (3) the strong complementarity between models suggests ensemble approaches could substantially improve performance.
+
+Future work includes expanding to additional small models (InternVL2-2B/4B, SmolVLM-2B), investigating the effect of quantization on error patterns, and exploring whether fine-tuning on domain-specific data can address the systematic weaknesses we identified.
+
+Our evaluation code and per-sample predictions are available at \url{https://github.com/[REPO-URL]}.

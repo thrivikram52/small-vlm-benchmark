@@ -1,0 +1,18 @@
+\section{Related Work}
+
+\paragraph{Vision-Language Models.}
+Recent VLMs build on large language model backbones augmented with visual encoders.
+LLaVA~\citep{liu2023llava} pioneered instruction-tuned visual conversation, while subsequent work scaled to stronger architectures: Qwen2-VL~\citep{wang2024qwen2vl} introduces dynamic resolution processing, and Phi-3.5-Vision~\citep{abdin2024phi3} demonstrates that compact models can achieve competitive performance through careful data curation.
+InternVL2~\citep{chen2024internvl2} and SmolVLM~\citep{allal2025smolvlm} further explore the small-model frontier.
+
+\paragraph{Chart and Document Understanding.}
+ChartQA~\citep{masry2022chartqa} evaluates chart reasoning with both human-written and machine-generated questions.
+DocVQA~\citep{mathew2021docvqa} tests document comprehension across diverse layouts including forms, tables, and invoices.
+TextVQA~\citep{singh2019textvqa} measures the ability to read and reason about text in natural images.
+These benchmarks collectively test structured visual understanding---a capability critical for practical applications.
+
+\paragraph{VLM Evaluation Studies.}
+lmms-eval~\citep{zhang2024lmmsevalrealitycheckevaluation} provides a unified evaluation framework for multimodal models.
+MMBench~\citep{liu2023mmbench} and similar meta-benchmarks evaluate broad capabilities but typically focus on larger models.
+% Recent work has shown that VLMs exhibit systematic biases~\citep{vlms_biased_2026}.
+To our knowledge, no prior study provides a focused error analysis of sub-4B VLMs specifically on chart and document understanding tasks.
